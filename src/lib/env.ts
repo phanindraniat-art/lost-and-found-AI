@@ -1,8 +1,14 @@
 import type { IntegrationStatus } from "@/types/database";
 
+function normalizeSupabaseUrl(raw: string | undefined): string {
+  const trimmed = raw?.trim() || "";
+  if (!trimmed) return "";
+  return trimmed.replace(/\/rest\/v1\/?$/i, "").replace(/\/+$/, "");
+}
+
 export function getPublicEnv() {
   return {
-    supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || "",
+    supabaseUrl: normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL),
     supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() || "",
     appUrl: process.env.NEXT_PUBLIC_APP_URL?.trim() || "http://localhost:3000",
   };
